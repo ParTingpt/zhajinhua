@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="zh">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>炸金花</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<div id="mode-overlay" class="mode-overlay hidden">
+    <div class="mode-dialog">
+        <h2>选择对战模式</h2>
+        <div class="mode-buttons">
+            <button id="mode-ai">与电脑对战</button>
+            <button id="mode-lan">局域网对战</button>
+        </div>
+        <div id="lan-setup" class="lan-setup hidden">
+            <div class="input-row">
+                <label>玩家昵称
+                    <input id="lan-player-name" type="text" maxlength="12" placeholder="请输入昵称">
+                </label>
+            </div>
+            <div class="lan-actions">
+                <button id="lan-create-button" type="button">创建房间</button>
+                <div class="lan-join-group">
+                    <input id="lan-game-code" type="text" placeholder="房间号">
+                    <button id="lan-join-button" type="button">加入房间</button>
+                </div>
+            </div>
+            <p id="lan-info" class="lan-info"></p>
+        </div>
+    </div>
+</div>
+<main class="table-container">
+    <div class="table-layout">
+        <aside class="log-panel">
+            <section class="log-section">
+                <h2>动作记录</h2>
+                <ol id="event-log" class="event-log"></ol>
+            </section>
+            <section class="history-panel">
+                <h2>上一局亮牌</h2>
+                <ul id="last-result" class="last-result-list"></ul>
+            </section>
+        </aside>
+        <section class="table-main">
+            <div class="header-bar">
+                <h1>炸金花</h1>
+                <button id="exit-button" type="button" class="exit-button">退出</button>
+            </div>
+            <section class="table-info">
+                <p>底池：<span id="pot-value">0</span></p>
+                <p>当前注：<span id="bet-value">0</span></p>
+                <p>局数：<span id="round-value">0</span></p>
+                <p id="game-code-wrapper" class="hidden">房间号：<span id="game-code-value">—</span></p>
+            </section>
+            <section id="players" class="players"></section>
+            <section class="controls">
+                <div class="bet-control">
+                    <label for="bet-amount">加注金额</label>
+                    <div class="bet-input-group">
+                        <input id="bet-amount" type="number" min="1" step="1" value="5">
+                        <button id="bet-button" type="button">加注/跟注</button>
+                    </div>
+                </div>
+                <div class="button-group">
+                    <button id="start-button" type="button">开始新局</button>
+                    <button id="allin-button" type="button">全押</button>
+                    <button id="reveal-button" type="button">亮牌</button>
+                    <button id="fold-button" type="button">弃牌</button>
+                </div>
+            </section>
+            <p id="status" class="status"></p>
+            <div id="continue-overlay" class="continue-overlay hidden">
+                <div class="overlay-content">
+                    <p class="overlay-message">亮牌完成，是否继续下一局？</p>
+                    <div class="overlay-actions">
+                        <button id="continue-button" type="button">继续</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+</main>
+<script src="https://cdn.socket.io/4.7.2/socket.io.min.js" integrity="sha384-ZrCtyx6Jfa2Ce279b9Ec/WWEDuJeayQMZT6ZX0hgqP/d9vywgq6Z9eruqbWtaXDp" crossorigin="anonymous"></script>
+<script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
