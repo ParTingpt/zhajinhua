@@ -1,0 +1,394 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>你的人际求生模式测试</title>
+  <meta name="description" content="24题娱乐向互动测试，看看你在人际关系里的默认生存方式。">
+  <style>
+    :root{
+      --bg:#0f1226; --bg2:#171a33; --card:#ffffff; --text:#1d2330; --muted:#6b7280;
+      --accent:#6d5efc; --accent2:#8b7dff; --line:#e9ebf2; --ok:#1db954;
+      --shadow:0 14px 40px rgba(16,24,40,.15);
+      --radius:22px;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB",
+      "Microsoft YaHei","Noto Sans CJK SC",sans-serif;background:linear-gradient(180deg,var(--bg),#13172e 45%,#0c1021);
+      color:#fff;min-height:100vh;
+    }
+    .wrap{max-width:980px;margin:0 auto;padding:28px 18px 56px}
+    .hero,.quiz,.result{display:none}
+    .hero.active,.quiz.active,.result.active{display:block}
+    .panel{
+      background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1);backdrop-filter:blur(8px);
+      border-radius:28px;padding:32px;box-shadow:0 16px 50px rgba(0,0,0,.22);
+    }
+    h1{font-size:38px;line-height:1.18;margin:0 0 18px;font-weight:800;letter-spacing:.5px}
+    .lead{font-size:17px;line-height:1.9;color:rgba(255,255,255,.9);margin:0 0 10px}
+    .tagrow{display:flex;gap:10px;flex-wrap:wrap;margin:22px 0 26px}
+    .tag{
+      padding:8px 14px;border-radius:999px;background:rgba(255,255,255,.1);
+      border:1px solid rgba(255,255,255,.12);font-size:14px;color:#eef1ff
+    }
+    .cta{
+      appearance:none;border:none;border-radius:16px;background:linear-gradient(135deg,var(--accent),var(--accent2));
+      color:#fff;padding:15px 22px;font-size:16px;font-weight:700;cursor:pointer;box-shadow:0 12px 28px rgba(109,94,252,.35)
+    }
+    .ghost{
+      background:transparent;border:1px solid rgba(255,255,255,.2);box-shadow:none
+    }
+    .topbar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:18px}
+    .progressWrap{height:12px;background:rgba(255,255,255,.12);border-radius:999px;overflow:hidden}
+    .progress{height:100%;width:0;background:linear-gradient(90deg,#8b7dff,#b8b1ff)}
+    .qcard{
+      background:#fff;color:var(--text);border-radius:24px;padding:28px;box-shadow:var(--shadow);
+    }
+    .qnum{font-size:14px;color:var(--muted);font-weight:700;letter-spacing:.4px}
+    .qtext{font-size:28px;line-height:1.45;margin:12px 0 26px;font-weight:800}
+    .option{
+      display:block;width:100%;text-align:left;padding:16px 18px;margin:14px 0;border-radius:18px;
+      border:1.5px solid var(--line);background:#fff;cursor:pointer;font-size:17px;line-height:1.65;color:var(--text);
+      transition:.18s ease;box-shadow:0 2px 0 rgba(18,23,48,.02)
+    }
+    .option:hover{transform:translateY(-1px);border-color:#cfd3ff}
+    .option.selected{border-color:var(--accent);background:#f4f2ff;box-shadow:0 0 0 4px rgba(109,94,252,.12)}
+    .nav{display:flex;justify-content:space-between;gap:12px;margin-top:20px}
+    .btn2{
+      appearance:none;border:none;border-radius:16px;padding:13px 18px;font-size:15px;font-weight:700;cursor:pointer
+    }
+    .btnLight{background:#eef0f7;color:#24304a}
+    .btnPrimary{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff}
+    .btnPrimary[disabled]{opacity:.45;cursor:not-allowed}
+    .resultCard{
+      background:#fff;color:var(--text);border-radius:26px;padding:30px;box-shadow:var(--shadow)
+    }
+    .eyebrow{font-size:13px;letter-spacing:1px;text-transform:uppercase;color:#7c84a0;font-weight:800}
+    .resultTitle{font-size:36px;line-height:1.2;margin:10px 0 6px;font-weight:900}
+    .resultSub{font-size:18px;color:#56607a;font-weight:700}
+    .match{
+      display:inline-flex;align-items:center;gap:10px;padding:10px 14px;border-radius:999px;background:#f3f5ff;
+      color:#4b55d2;font-weight:800;margin:20px 0 10px
+    }
+    .systemNote{
+      font-size:18px;line-height:1.75;padding:18px 20px;border-left:5px solid var(--accent);
+      background:#f7f6ff;border-radius:16px;margin:18px 0 24px;color:#2d3564;font-weight:700
+    }
+    .text{font-size:17px;line-height:1.95;color:#333c52}
+    .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:28px 0}
+    .metric{
+      background:#f8f9fd;border:1px solid #edf0f8;border-radius:18px;padding:18px
+    }
+    .metric .k{font-size:13px;color:#6b7280;font-weight:700}
+    .metric .v{font-size:28px;font-weight:900;color:#20283b;margin-top:8px}
+    .dimline{font-size:14px;color:#596278;margin-top:6px;line-height:1.6}
+    .warn{
+      margin-top:22px;padding:16px 18px;border-radius:16px;background:#fff8eb;border:1px solid #ffe2ad;color:#7a5720;
+      line-height:1.8;font-size:14px
+    }
+    .footerBtns{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
+    .small{font-size:13px;color:rgba(255,255,255,.72);line-height:1.7;margin-top:18px}
+    @media (max-width:780px){
+      h1{font-size:31px}
+      .panel{padding:22px}
+      .qcard,.resultCard{padding:20px}
+      .qtext{font-size:23px}
+      .resultTitle{font-size:30px}
+      .grid{grid-template-columns:1fr}
+    }
+  </style>
+</head>
+<body>
+<div class="wrap">
+
+  <section class="hero active" id="hero">
+    <div class="panel">
+      <h1>《你的人际求生模式测试》</h1>
+      <p class="lead">平时的你，不一定是真正的你。真正暴露你“人际求生模式”的，往往是那些瞬间：消息迟迟不回、关系突然变冷、被误解、被敷衍、被逼着表态、想说又说不出口。</p>
+      <p class="lead">这个测试不测“你想成为谁”，而是测你在关系压力一上来时，会本能地怎么表达、怎么靠近、怎么自保、怎么处理局面。</p>
+      <p class="lead"><strong>你是会往前冲、先设防、悄悄撤退，还是一边嘴硬一边等人来哄？</strong> 做完这 24 题，看看你在人际关系里的默认生存方式。</p>
+      <div class="tagrow">
+        <span class="tag">24题</span>
+        <span class="tag">约 3–5 分钟</span>
+        <span class="tag">娱乐向自我观察</span>
+        <span class="tag">移动端可用</span>
+      </div>
+      <button class="cta" id="startBtn">开始测试</button>
+      <p class="small">说明：本测试偏娱乐和自我观察，不替代专业心理评估。作答时不要选“理想中的自己”，选“关系一紧张时你最容易变成的自己”。</p>
+    </div>
+  </section>
+
+  <section class="quiz" id="quiz">
+    <div class="topbar">
+      <div style="font-weight:800">正在作答</div>
+      <div id="counter" style="color:rgba(255,255,255,.82);font-weight:700">1 / 24</div>
+    </div>
+    <div class="progressWrap"><div class="progress" id="progress"></div></div>
+    <div style="height:18px"></div>
+    <div class="qcard">
+      <div class="qnum" id="qnum"></div>
+      <div class="qtext" id="qtext"></div>
+      <div id="options"></div>
+      <div class="nav">
+        <button class="btn2 btnLight" id="prevBtn">上一题</button>
+        <button class="btn2 btnPrimary" id="nextBtn" disabled>下一题</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="result" id="result">
+    <div class="resultCard">
+      <div class="eyebrow">测试结果</div>
+      <div class="resultTitle" id="resultTitle"></div>
+      <div class="resultSub" id="resultSub"></div>
+      <div class="match">匹配度 <span id="match"></span></div>
+      <div class="systemNote" id="systemNote"></div>
+      <div class="grid">
+        <div class="metric">
+          <div class="k">表达方式</div>
+          <div class="v" id="exprScore"></div>
+          <div class="dimline" id="exprType"></div>
+        </div>
+        <div class="metric">
+          <div class="k">关系策略</div>
+          <div class="v" id="relScore"></div>
+          <div class="dimline" id="relType"></div>
+        </div>
+        <div class="metric">
+          <div class="k">应对方式</div>
+          <div class="v" id="copScore"></div>
+          <div class="dimline" id="copType"></div>
+        </div>
+      </div>
+      <div class="text" id="resultText"></div>
+      <div class="warn">
+        你的结果不是“好”或“坏”，而是你在人际压力情境下，更容易启动的默认模式。它不代表全部的你，只代表你在关系紧张、氛围微妙、需要自保时，最常用的那套反应方式。<br>
+        <strong>本测试偏娱乐和自我观察，不替代专业心理评估。</strong>
+      </div>
+      <div class="footerBtns">
+        <button class="btn2 btnPrimary" id="restartBtn">再测一次</button>
+        <button class="btn2 btnLight" id="copyBtn">复制结果文案</button>
+      </div>
+    </div>
+  </section>
+</div>
+
+<script>
+const questions = [
+  {text:"群聊突然安静得像停尸房，你通常会：", options:["立刻丢个梗，把场子救回来","先看两眼，等别人先动","默默潜水，心想这场子塌了也不是我塌的"]},
+  {text:"一个你在意的人回消息越来越慢，你脑子里第一集通常是：", options:["他可能真的在忙，我再等等","行，有点不对劲，但我先不发作","好，关系警报器已经自己响了"]},
+  {text:"原本说好的安排突然全变了，你更像：", options:["立刻改计划，今天这事必须继续转","先烦一下，再想怎么补救","先摆烂一会儿，等人魂回来再说"]},
+  {text:"别人把你的意思完全理解歪了，你通常会：", options:["当场纠正，不然我能憋死","看值不值得解释，稍微补两句","算了，爱怎么想怎么想吧"]},
+  {text:"一个刚认识的人突然对你特别热情，你第一反应更像：", options:["那我也可以自然接住这份热情","先聊着，边聊边看","热情来得太快，我先往后站一步"]},
+  {text:"有件事你知道迟早得谈开，但你一点都不想碰，你通常会：", options:["咬咬牙约个时间，早点处理早点活","再拖一拖，等气氛没这么炸","先不谈，活人不碰高压线"]},
+  {text:"你说“没事”的时候，最接近哪种情况：", options:["真有事我一般会讲，不太爱演","我有事，但我想看你会不会继续问","我已经有事了，但嘴巴这会儿关门了"]},
+  {text:"一段关系明显变冷时，你更容易：", options:["主动问一句：你最近到底怎么了","先等等，看是错觉还是真凉了","既然你退了，那我也不追了"]},
+  {text:"事情一多，人一烦，待办清单像追债名单时，你通常会：", options:["先开做，干掉一项是一项","先理一理顺序，再动手","先假装看不见，等它快炸了再说"]},
+  {text:"别人认真夸你时，你更像：", options:["能接住，甚至还能回一句谢谢","表面笑笑，心里有点别扭","立刻转移话题，别再照我了我会想逃"]},
+  {text:"别人突然开始问你比较私人的事，你一般会：", options:["愿意讲一点，正常交流嘛","看对方是谁，再决定开几道门","本能把门一锁，今天不开放参观"]},
+  {text:"一个你很想要的机会摆在面前，你通常会：", options:["先冲，抢到再说","先看看局势，确认不会太狼狈","脑内已经把失败场景放完三遍了，人先退了"]},
+  {text:"你发朋友圈、动态这件事，更像：", options:["我有感觉就发，不想憋着","挑着发，别太多，也别太空","尽量不发，活着就行，不用全网知道"]},
+  {text:"别人跟你道歉时，你更常见的反应是：", options:["愿意继续沟通，看还能不能修","听你说完，再决定这页翻不翻","我知道你在道歉，但我的心门还没刷开"]},
+  {text:"现场突然尴尬得能抠出三室一厅时，你通常会：", options:["出来接话，把场面往回拉","先观察，看有没有别人能救","我先降低存在感，别把聚光灯打我脸上"]},
+  {text:"你一旦委屈上头，通常是：", options:["别人基本能看出来，我藏不住","我会努力正常，但语气可能开始不太对","越委屈越安静，像系统自动静音了"]},
+  {text:"有人想更深入地了解你，你更像：", options:["可以啊，聊到哪算哪","慢慢来，别一下子扒太深","先保持安全距离，近了我会想后退"]},
+  {text:"麻烦突然砸下来时，你的默认模式通常是：", options:["先处理，处理完再崩","先拉个人商量一下","先让我消失十分钟，不然脑子转不动"]},
+  {text:"你说“你开心就好”的时候，真实含义更接近：", options:["我确实尊重你的决定","我有点不爽，但还没决定要不要展开","我已经不想讲了，你自己品吧"]},
+  {text:"别人来找你帮忙时，你大多会：", options:["只要我能接住，就会接一下","先看关系、内容和我当天剩多少命","先判断这事会不会把我拖进坑里"]},
+  {text:"一件烂事拖了很久还没解决，你通常会：", options:["忍不了，想尽快给它一个结局","再放一放，等更合适的时候","只要今天还没炸到我脚边，我先不碰"]},
+  {text:"你状态明显不对，别人问你“怎么了”，你通常会：", options:["说一点真的，不然问了也白问","先说“没什么”，看你到底接不接得住","不说，今天这扇门不营业"]},
+  {text:"同一种关系问题你已经被伤过一次，这次再碰见类似苗头时，你通常会：", options:["提前把需求和边界说清楚","先观察，不着急下判断","直接把防御系统提前开机"]},
+  {text:"吵完架后的第二天，你更像：", options:["主动收尾，该谈谈，该和和","只要对方来，我就愿意接","先冷着，等我心里那股气自己散一点"]}
+];
+
+const results = {
+  EAP: {
+    title:"点火突围型",
+    sub:"场面抢修员",
+    note:"你不是来维持气氛的，你是来接管局面的。",
+    text:`当一段关系开始结冰，别人还在研究温度计，你已经拎着喷火枪冲进去了。点火突围型最典型的特征，不是“热情”，而是<strong>不信邪</strong>。你不相信一段关系可以就这么闷着坏掉，也不相信一个问题可以靠装死自己痊愈。于是你会开口、会追问、会补救、会推进，哪怕有时候场面已经尴尬到能抠出地下车库，你也会硬把门踹开，问一句：到底怎么回事？<br><br>你的人际系统像一台默认开启的抢修装置。别人看见冲突会后退，你看见冲突会下意识往前走。别人以为你在找事，其实你是在救火；只是你救火的方式，偶尔像顺手把屋顶也掀了。你并不是控制欲强，你只是受不了一切悬着、拖着、猜着、晾着的状态。对你来说，关系最可怕的不是吵，而是半死不活。<br><br>你的优点是场子不容易在你手里彻底烂掉。你的问题是，有时你明明是来修门的，最后却把整面墙一起拆了。`
+  },
+  EAR: {
+    title:"共振缓冲型",
+    sub:"氛围接球手",
+    note:"你很会靠近别人，但不一定舍得把自己顶上去。",
+    text:`你像一块很灵的海绵，别人情绪一过来，你立刻就能感受到。气氛变了，你知道；关系凉了，你知道；对方语气里多了一点不耐烦、少了一点热度，你还是知道。你不是没有行动力，只是你的行动力通常先服务于<strong>理解别人</strong>，而不是立刻替自己争口气。<br><br>共振缓冲型最神奇的地方在于：你能很快进入一段关系的频道，也能很快捕捉到对方的频率，但一旦事情真正要进入“说透”“摊牌”“硬碰硬”的阶段，你又会想再缓一下。不是因为你没想法，而是因为你本能里总有一个声音在说：要不先别弄这么僵。于是你常常负责把场面托住，把别人接住，把气氛垫软，最后却把自己的那点委屈压成了静音模式。<br><br>你像一床会自动给别人盖上的被子，温柔是真温柔，体贴也是真体贴。只是问题在于，被子盖久了，别人睡得很安稳，你自己却不一定暖和。你不是没有脾气，你只是太容易先替别人想一步。`
+  },
+  ESP: {
+    title:"控场持盾型",
+    sub:"带盾推进器",
+    note:"你可以上场，也可以控场，但不代表谁都能进你的内场。",
+    text:`控场持盾型的人，通常自带一种“别废话，我来”的气场。局面乱了，你能收；事情卡了，你能推；关系出问题了，你也不是那种只会缩在角落里内耗的人。你会表达，会判断，会介入，必要的时候甚至会直接把局势抢过来自己开。别人眼里你很像一个带系统的人，遇事不容易掉线，关键时刻很能顶。<br><br>但别忘了，你手里那面盾不是装饰。你愿意做事，不等于你愿意袒露；你愿意扛事，不等于你愿意把软肋交出来。你在关系里最常见的姿态是：<strong>门开着，但只开一条缝</strong>。别人能看到你的能力、你的逻辑、你的清醒，甚至能享受到你带来的稳定和推进，可他们未必摸得到你真正的内里。你不是不需要人，你只是太清楚“信错人”的后果了，所以在别人靠近你之前，你早就已经把安检门立好了。<br><br>你的厉害之处，是能把混乱压回秩序。你的难搞之处，是你看起来像在迎客，实际上像在守城。`
+  },
+  ESR: {
+    title:"嘴硬撤离型",
+    sub:"炸毛撤退员",
+    note:"你不是不会表达，你只是表达完就想撤。",
+    text:`你的人际反应很像一只炸毛但跑得也快的猫。有人踩到你边界了，你不是那种会一直笑着说“没关系”的人。你会亮态度，会阴阳，会让对方知道你不爽，必要时甚至会把气氛瞬间拉冷。你不是忍者型人格，你有刺，而且别人一碰就知道疼。<br><br>但真正有意思的是后半段。当事情真的走到需要深聊、需要袒露、需要把“我到底为什么难受”完整摊开的时候，你又会开始后退。于是你最典型的模式就出现了：前面像点火，后面像撤离；前面是态度，后面是关门。别人会觉得你明明有意见，却总不肯把真正那部分说透；明明那么在意，最后却摆出一副“算了，爱咋咋地”的样子。<br><br>你不是不想被理解，你只是太怕自己一旦认真说开，会显得又狼狈又被动。所以你宁愿让别人记住你的硬，也不太愿意让别人看到你的软。说白了，你不是嘴硬，你是心里有伤口，但门口挂着“谢绝参观”。`
+  },
+  IAP: {
+    title:"静水修复型",
+    sub:"静音修补匠",
+    note:"你不吵，但你会把裂开的东西一块块补回去。",
+    text:`静水修复型的人，表面看起来经常不像全场最有存在感的那个。你不爱抢话，也不一定是最会制造声量的人，但你有一种很难得的能力：<strong>场面乱的时候，别人慌，你开始修。</strong> 你不像点火型那样轰轰烈烈，也不像控场型那样锋利强势，你更像一个安静的修补匠，看到哪里裂了，就蹲下来慢慢补，看到哪里歪了，就一点点扶正。<br><br>你在关系里并不冷，反而相当愿意靠近。你会理解、会包容、会处理，也愿意在关键时刻做那个不逃的人。只是你处理事情的方式比较“静音”。你可能不会把情绪甩到桌面上，但你会默默去收拾残局；你不一定会喊“我为这段关系付出了很多”，但很多烂摊子最后确实是你在接。<br><br>问题也正出在这里。一个总能修好东西的人，很容易被默认成“还能继续修”。久而久之，别人习惯了你的稳，反而忘了稳也是要耗电的。你不是没有极限，你只是习惯把极限藏在表面平静下面。`
+  },
+  IAR: {
+    title:"敏感蓄压型",
+    sub:"高压感应器",
+    note:"你不是没反应，你是反应全在里面。",
+    text:`如果说有些人是明火，那你就是高压锅。外面看着还行，里面其实已经咕嘟咕嘟滚了半天。你对关系非常有感知力，很多别人没注意到的细节，你都会收到：一句语气的不对、一个回复速度的变化、一个眼神里的敷衍，甚至对方那种“好像没怎样但就是有点怎样”的状态，你都能察觉。问题是，你不一定会立刻说。你更常见的操作是：先感觉、先想、先消化、先回放，再决定要不要表达。<br><br>于是敏感蓄压型的人经常会出现一种极其隐蔽的内耗：别人以为事情只是轻轻路过了你，实际上它已经在你心里住了一晚。你脑子里会默默把那句话拆词、重组、复盘、分析，仿佛在给一段关系做事故鉴定书。你不是矫情，你是接收器开得太大；不是你爱多想，而是你根本关不掉那个自动感应系统。<br><br>你的珍贵在于细腻。你的辛苦在于，很多风暴只在你身体里登陆，外界甚至看不见乌云。别人以为你风平浪静，只有你自己知道，海底早就卷过好几轮暗流了。`
+  },
+  ISP: {
+    title:"冷静掌舵型",
+    sub:"隐身操盘手",
+    note:"你不是全场最热的人，但往往是最后那个还在线的人。",
+    text:`冷静掌舵型最像一艘外表没什么花哨灯光、但发动机非常稳定的船。别人还在惊慌失措、忙着情绪上头，你已经在看风向、算路径、找最不容易翻车的那条线。你不习惯把情绪放在最前面，也不擅长用热络感去换亲近感，但你很能处理现实问题。局面复杂的时候，你通常比很多人都更稳，更像一个不会轻易掉链子的成年人。<br><br>你在关系里不太会“裸奔”。别人想靠近你，首先得通过你的边界系统；想看见你的真正情绪，也得有足够的耐心和可信度。你不是故意高冷，你只是很少相信“毫无代价的亲密”。所以你会先观察，再判断，再决定要不要多给一点自己。但和静默自保型不同，你不是一直撤。你会往前，只是你往前的时候，手里还拿着地图和应急预案。<br><br>你最厉害的地方，是哪怕风浪很大，你也很少让船头乱摆。你最容易被误解的地方，是别人会觉得你有用、可靠、清醒，却不一定觉得你柔软。其实不是你没有柔软，是你把它锁在机舱最里面了。`
+  },
+  ISR: {
+    title:"静默自保型",
+    sub:"安全壳住民",
+    note:"你的第一反应不是争取，而是确认自己还能不能全身而退。",
+    text:`静默自保型的人，身上往往自带一套极灵的风险雷达。别人还在说“再看看吧”，你已经闻到不对劲了；别人还在觉得“应该没事”，你心里的防空警报已经拉了三遍。你不是没感觉，相反，你感觉太快了，所以你的第一反应不是扑上去解释、修复、争取，而是先收回来，先护住，先确保自己不会再被伤一次。<br><br>你最典型的模式是：沉默、降温、后撤。不是因为你不在乎，而是因为你太知道在乎的代价。你很少在关系里毫无防备地往前冲，也不太会在情绪最热的时候把自己摊开。很多时候，你看起来像冷，实际上是谨慎；看起来像淡，实际上是怕。你像一只提前把自己缩回壳里的生物，外界会误以为你对关系没有需求，只有你自己知道，你不是不需要，你只是更需要安全。<br><br>你的本事，是能在很多混乱关系里保住自己。你的代价，是你在挡掉伤害的同时，也可能把本来值得靠近的东西一起挡在门外。别人看到的是你转身得很快，没看到的是，你通常是在心里先摔碎过一次，才决定转身的。`
+  }
+};
+
+const dimMap = {
+  expr: [0,3,6,9,12,15,18,21],
+  rel: [1,4,7,10,13,16,19,22],
+  cop: [2,5,8,11,14,17,20,23]
+};
+
+let current = 0;
+let answers = Array(questions.length).fill(null);
+
+const hero = document.getElementById('hero');
+const quiz = document.getElementById('quiz');
+const result = document.getElementById('result');
+const qnum = document.getElementById('qnum');
+const qtext = document.getElementById('qtext');
+const optionsBox = document.getElementById('options');
+const nextBtn = document.getElementById('nextBtn');
+const prevBtn = document.getElementById('prevBtn');
+const progress = document.getElementById('progress');
+const counter = document.getElementById('counter');
+
+document.getElementById('startBtn').onclick = () => {
+  hero.classList.remove('active');
+  quiz.classList.add('active');
+  renderQuestion();
+};
+
+prevBtn.onclick = () => {
+  if (current > 0) {
+    current--;
+    renderQuestion();
+  }
+};
+
+nextBtn.onclick = () => {
+  if (answers[current] === null) return;
+  if (current < questions.length - 1) {
+    current++;
+    renderQuestion();
+  } else {
+    showResult();
+  }
+};
+
+document.getElementById('restartBtn').onclick = restart;
+document.getElementById('copyBtn').onclick = copyResult;
+
+function renderQuestion(){
+  const q = questions[current];
+  qnum.textContent = `第 ${current + 1} 题`;
+  qtext.textContent = q.text;
+  counter.textContent = `${current + 1} / ${questions.length}`;
+  progress.style.width = `${((current + 1) / questions.length) * 100}%`;
+  prevBtn.style.visibility = current === 0 ? 'hidden' : 'visible';
+  nextBtn.textContent = current === questions.length - 1 ? '提交并查看结果' : '下一题';
+  optionsBox.innerHTML = '';
+  q.options.forEach((op, idx) => {
+    const btn = document.createElement('button');
+    btn.className = 'option' + (answers[current] === idx ? ' selected' : '');
+    btn.innerHTML = `<strong>${['A','B','C'][idx]}.</strong> ${op}`;
+    btn.onclick = () => {
+      answers[current] = idx;
+      renderQuestion();
+    };
+    optionsBox.appendChild(btn);
+  });
+  nextBtn.disabled = answers[current] === null;
+}
+
+function sumByIndex(indices){
+  return indices.reduce((acc, idx) => acc + (answers[idx] === null ? 0 : (2 - answers[idx])), 0);
+}
+
+function typeFromScore(score, tieAnswerIndex, posCode, negCode){
+  if (score >= 9) return posCode;
+  if (score <= 7) return negCode;
+  const tieVal = answers[tieAnswerIndex];
+  if (tieVal === 0) return posCode;
+  if (tieVal === 2) return negCode;
+  return posCode;
+}
+
+function showResult(){
+  const exprScore = sumByIndex(dimMap.expr);
+  const relScore = sumByIndex(dimMap.rel);
+  const copScore = sumByIndex(dimMap.cop);
+
+  const exprType = typeFromScore(exprScore, 21, 'E', 'I');
+  const relType = typeFromScore(relScore, 22, 'A', 'S');
+  const copType = typeFromScore(copScore, 23, 'P', 'R');
+
+  const code = exprType + relType + copType;
+  const data = results[code];
+
+  const totalDeviation = Math.abs(exprScore - 8) + Math.abs(relScore - 8) + Math.abs(copScore - 8);
+  const match = 70 + Math.round((totalDeviation / 24) * 26);
+
+  document.getElementById('resultTitle').textContent = data.title;
+  document.getElementById('resultSub').textContent = data.sub;
+  document.getElementById('match').textContent = `${match}%`;
+  document.getElementById('systemNote').textContent = data.note;
+  document.getElementById('resultText').innerHTML = data.text;
+
+  document.getElementById('exprScore').textContent = `${exprScore} / 16`;
+  document.getElementById('relScore').textContent = `${relScore} / 16`;
+  document.getElementById('copScore').textContent = `${copScore} / 16`;
+
+  document.getElementById('exprType').textContent = exprType === 'E' ? '偏外露：容易出声、表达、把感受放到台面上' : '偏内敛：倾向先收住、先消化、不轻易外露';
+  document.getElementById('relType').textContent = relType === 'A' ? '偏靠近：遇到关系问题时更愿意连接、修复、继续靠近' : '偏设防：遇到关系问题时更容易先拉边界、先防御';
+  document.getElementById('copType').textContent = copType === 'P' ? '偏推进：更想尽快处理、推进、收尾' : '偏回撤：更容易先缓一缓、拖一拖、退一步';
+
+  quiz.classList.remove('active');
+  result.classList.add('active');
+  window.scrollTo({top: 0, behavior: 'smooth'});
+}
+
+function restart(){
+  answers = Array(questions.length).fill(null);
+  current = 0;
+  result.classList.remove('active');
+  hero.classList.add('active');
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+
+function copyResult(){
+  const title = document.getElementById('resultTitle').textContent;
+  const sub = document.getElementById('resultSub').textContent;
+  const note = document.getElementById('systemNote').textContent;
+  const text = document.getElementById('resultText').innerText;
+  const match = document.getElementById('match').textContent;
+  const copyText = `《你的人际求生模式测试》\n我的结果：${title}｜${sub}\n匹配度：${match}\n系统备注：${note}\n\n${text}\n\n本测试偏娱乐和自我观察，不替代专业心理评估。`;
+  navigator.clipboard.writeText(copyText).then(() => {
+    alert('结果文案已复制');
+  }).catch(() => {
+    alert('复制失败，请手动复制');
+  });
+}
+</script>
+</body>
+</html>
