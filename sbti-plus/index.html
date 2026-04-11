@@ -1,0 +1,364 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SBTI Plus｜更好用的娱乐人格测试</title>
+  <meta name="description" content="更顺手、更好看、更适合手机端的 SBTI 测试页。" />
+  <style>
+    :root{
+      --bg:#0b1020;--bg2:#121936;--panel:#ffffff;--text:#1a2238;--muted:#667089;--line:#e8ebf4;
+      --primary:#6e59ff;--primary2:#8e7dff;--soft:#f3f1ff;--soft2:#f8f7ff;--danger:#ff6482;
+      --shadow:0 18px 50px rgba(17,24,39,.18);--radius:24px;
+    }
+    *{box-sizing:border-box}
+    html,body{margin:0;padding:0}
+    body{
+      font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+      color:#fff; min-height:100vh;
+      background:
+        radial-gradient(circle at 10% 10%, rgba(142,125,255,.24), transparent 26%),
+        radial-gradient(circle at 90% 15%, rgba(255,100,130,.18), transparent 22%),
+        linear-gradient(180deg,var(--bg),var(--bg2) 45%,#0c1329 100%);
+    }
+    .wrap{max-width:1100px;margin:0 auto;padding:24px 16px 56px}
+    .screen{display:none}.screen.active{display:block}
+    .glass{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.1);backdrop-filter:blur(8px);border-radius:32px;box-shadow:0 20px 60px rgba(0,0,0,.22)}
+    .hero{padding:30px 30px 26px}
+    .eyebrow{display:inline-flex;gap:8px;align-items:center;padding:8px 14px;border-radius:999px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);font-size:13px;font-weight:700;color:#ece9ff}
+    h1{margin:16px 0 14px;font-size:clamp(34px,6vw,60px);line-height:1.05;letter-spacing:-.04em}
+    .sub{max-width:780px;font-size:16px;line-height:1.9;color:rgba(255,255,255,.86)}
+    .hero-grid{display:grid;grid-template-columns:1.25fr .75fr;gap:18px;margin-top:24px}
+    .mini{padding:20px;border-radius:22px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.08)}
+    .mini h3{margin:0 0 10px;font-size:16px}.mini p,.mini li{color:rgba(255,255,255,.82);line-height:1.8;font-size:14px}.mini ul{margin:0;padding-left:18px}
+    .hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
+    button{appearance:none;border:none;cursor:pointer;font:inherit;transition:.16s ease}
+    button:hover{transform:translateY(-1px)}button:disabled{opacity:.45;cursor:not-allowed;transform:none}
+    .btn-primary{padding:14px 20px;border-radius:16px;background:linear-gradient(135deg,var(--primary),var(--primary2));color:#fff;font-weight:800;box-shadow:0 14px 30px rgba(110,89,255,.35)}
+    .btn-secondary{padding:14px 20px;border-radius:16px;background:rgba(255,255,255,.08);color:#fff;font-weight:700;border:1px solid rgba(255,255,255,.14)}
+    .note{margin-top:18px;color:rgba(255,255,255,.68);font-size:13px;line-height:1.8}
+    .quiz-shell{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:18px;align-items:start}
+    .card{background:var(--panel);color:var(--text);border-radius:28px;box-shadow:var(--shadow);border:1px solid rgba(255,255,255,.14)}
+    .quiz-card{padding:26px}
+    .side-card{padding:20px;position:sticky;top:18px}
+    .topbar{display:flex;justify-content:space-between;gap:12px;align-items:center;margin-bottom:18px}
+    .progressWrap{height:12px;background:#edf0fb;border-radius:999px;overflow:hidden}
+    .progress{height:100%;width:0;background:linear-gradient(90deg,var(--primary2),var(--primary));border-radius:999px;transition:width .22s ease}
+    .counter{font-size:13px;color:var(--muted);font-weight:700}
+    .qmeta{display:flex;justify-content:space-between;gap:10px;align-items:center;color:var(--muted);font-size:13px;font-weight:700}
+    .badge{display:inline-flex;padding:7px 11px;border-radius:999px;background:var(--soft);color:#5e55b3}
+    .qtitle{margin:18px 0 22px;font-size:clamp(22px,4.4vw,34px);line-height:1.45;font-weight:900;white-space:pre-wrap;letter-spacing:-.02em}
+    .options{display:grid;gap:12px}
+    .option{display:flex;align-items:flex-start;gap:14px;padding:16px;border-radius:18px;border:1.5px solid var(--line);background:#fff}
+    .option:hover{border-color:#d6d0ff;background:var(--soft2)}
+    .option.selected{border-color:var(--primary);background:var(--soft2);box-shadow:0 0 0 4px rgba(110,89,255,.08)}
+    .optcode{width:28px;height:28px;display:flex;align-items:center;justify-content:center;border-radius:999px;background:var(--soft);color:#5d4eff;font-weight:900;flex-shrink:0}
+    .opttext{font-size:16px;line-height:1.75;color:#24304a}
+    .nav{display:flex;justify-content:space-between;gap:12px;margin-top:22px;flex-wrap:wrap}
+    .nav .btn-primary,.nav .btn-secondary{padding:12px 18px}
+    .hint{font-size:13px;line-height:1.8;color:var(--muted)}
+    .loading{text-align:center;padding:80px 20px}.spinner{width:58px;height:58px;border-radius:999px;border:4px solid rgba(255,255,255,.15);border-top-color:#fff;margin:0 auto 18px;animation:spin .9s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
+    .result-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:18px}
+    .result-card{padding:26px}
+    .typeCode{font-size:13px;font-weight:800;color:#5f55b4;text-transform:uppercase;letter-spacing:.08em}
+    .typeTitle{margin:12px 0 6px;font-size:clamp(34px,5vw,52px);line-height:1.08;font-weight:950;letter-spacing:-.04em}
+    .typeSub{font-size:16px;color:#5f6a86;line-height:1.8}
+    .pill{display:inline-flex;gap:8px;align-items:center;padding:10px 14px;border-radius:999px;background:var(--soft);color:#5d4eff;font-weight:800;margin-top:18px}
+    .quote{margin:18px 0 22px;padding:16px 18px;border-left:5px solid var(--primary);background:var(--soft2);border-radius:16px;color:#2d3470;font-size:17px;line-height:1.8;font-weight:700}
+    .desc{font-size:16px;line-height:1.92;color:#33405d;white-space:pre-wrap}
+    .sectionTitle{font-size:18px;font-weight:900;margin:0 0 14px;color:#202a40}
+    .miniGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+    .stat{padding:14px;border-radius:18px;background:#fafbff;border:1px solid var(--line)}
+    .stat .k{font-size:12px;color:var(--muted);font-weight:700}.stat .v{margin-top:8px;font-size:24px;font-weight:900;color:#28324a}.stat .s{margin-top:6px;font-size:13px;line-height:1.7;color:#61708a}
+    .dimGroup{display:grid;gap:12px}.dimBox{padding:14px;border-radius:18px;background:#fafbff;border:1px solid var(--line)}
+    .dimTop{display:flex;justify-content:space-between;gap:10px;align-items:baseline;flex-wrap:wrap}.dimName{font-size:14px;font-weight:800;color:#202a40}.dimScore{font-size:13px;font-weight:900;color:#5d4eff}
+    .dimText{margin-top:8px;color:#5d6884;font-size:13px;line-height:1.8}
+    .top3{display:grid;gap:10px}.top3Item{padding:14px;border-radius:18px;background:#fafbff;border:1px solid var(--line)}
+    .top3Item strong{display:block;font-size:15px;color:#1f2a40}.top3Item span{display:block;margin-top:6px;font-size:13px;color:#62708a;line-height:1.75}
+    .footerActions{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
+    .muter{font-size:13px;color:#6e7892;line-height:1.8}
+    .error{padding:18px;border-radius:18px;background:#fff1f4;color:#a22f4b;border:1px solid #ffd2dd;line-height:1.8}
+    @media (max-width:940px){.hero-grid,.quiz-shell,.result-grid{grid-template-columns:1fr}.side-card{position:static}}
+    @media (max-width:640px){.wrap{padding:16px 12px 42px}.hero{padding:22px}.quiz-card,.side-card,.result-card{padding:18px}.miniGrid{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <section id="loading" class="screen active">
+      <div class="loading glass">
+        <div class="spinner"></div>
+        <h2 style="margin:0 0 10px">正在装载你的 SBTI Plus</h2>
+        <div style="color:rgba(255,255,255,.78);line-height:1.9">正在读取题库、人格库和维度解释。第一次打开会稍等几秒。</div>
+      </div>
+    </section>
+
+    <section id="intro" class="screen">
+      <div class="hero glass">
+        <div class="eyebrow">SBTI Plus · 更顺手的版本</div>
+        <h1>MBTI 过时了，<br>SBTI Plus 来了。</h1>
+        <div class="sub">我把测试流程做成了更适合手机和网页传播的版本：单题作答、更清晰的结果页、更完整的维度展示、更方便复制分享。题库、人格库和判定逻辑保留，但体验比原版更丝滑。</div>
+        <div class="hero-grid">
+          <div class="mini">
+            <h3>这个版本有什么升级</h3>
+            <ul>
+              <li>单题作答，不再整页堆题，手机端更舒服</li>
+              <li>结果页更完整：主类型、第二候选、Top3 维度、全部 15 维解释</li>
+              <li>更清晰的进度和交互，支持返回上一题</li>
+              <li>一键复制结果文案，方便发给朋友</li>
+            </ul>
+          </div>
+          <div class="mini">
+            <h3>作答说明</h3>
+            <p>别选“你理想中想成为谁”，选“你平时更像谁”。本测试依然是娱乐向内容，请别拿它当诊断书、招聘工具、对象筛选器，或者人生最终判词。</p>
+          </div>
+        </div>
+        <div class="hero-actions">
+          <button id="startBtn" class="btn-primary">开始测试</button>
+          <button id="retryLoadBtn" class="btn-secondary">重新载入题库</button>
+        </div>
+        <div class="note">键盘模式可用：作答时按 1 / 2 / 3 / 4 也能直接选项。</div>
+      </div>
+    </section>
+
+    <section id="quiz" class="screen">
+      <div class="quiz-shell">
+        <div class="quiz-card card">
+          <div class="topbar">
+            <div style="flex:1">
+              <div class="progressWrap"><div id="progressBar" class="progress"></div></div>
+            </div>
+            <div id="progressText" class="counter">0 / 0</div>
+          </div>
+          <div class="qmeta">
+            <div id="qBadge" class="badge">第 1 题</div>
+            <div id="qMetaRight">正在加载...</div>
+          </div>
+          <div id="qTitle" class="qtitle">...</div>
+          <div id="options" class="options"></div>
+          <div class="nav">
+            <button id="prevBtn" class="btn-secondary">上一题</button>
+            <div style="display:flex;gap:12px;flex-wrap:wrap">
+              <button id="backHomeBtn" class="btn-secondary">返回首页</button>
+              <button id="nextBtn" class="btn-primary" disabled>下一题</button>
+            </div>
+          </div>
+        </div>
+        <div class="side-card card">
+          <div class="sectionTitle">本题之外，你还能看到什么</div>
+          <div class="muter" id="sideHint">全做完之后，结果页会展示你的主类型、第二候选人格、Top3维度、全部15维解释，以及更适合截图转发的结果摘要。</div>
+          <div style="height:12px"></div>
+          <div class="error" id="quizError" style="display:none"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="result" class="screen">
+      <div class="result-grid">
+        <div class="result-card card">
+          <div class="typeCode" id="typeCode">你的主类型</div>
+          <div class="typeTitle" id="typeTitle">CTRL（拿捏者）</div>
+          <div class="typeSub" id="typeSub">副说明</div>
+          <div class="pill" id="matchBadge">匹配度 92%</div>
+          <div class="quote" id="typeQuote">系统备注</div>
+          <div class="desc" id="typeDesc"></div>
+          <div class="footerActions">
+            <button id="copyBtn" class="btn-primary">复制结果文案</button>
+            <button id="restartBtn" class="btn-secondary">重新测试</button>
+            <button id="homeBtn" class="btn-secondary">回到首页</button>
+          </div>
+        </div>
+        <div class="result-card card">
+          <div class="sectionTitle">结果拆解</div>
+          <div class="miniGrid" id="statGrid"></div>
+          <div style="height:16px"></div>
+          <div class="sectionTitle">你的 Top 3 维度</div>
+          <div id="top3" class="top3"></div>
+          <div style="height:16px"></div>
+          <div class="sectionTitle">十五维度评分</div>
+          <div id="dimGroup" class="dimGroup"></div>
+          <div style="height:16px"></div>
+          <div class="muter" id="footerNote">本测试仅供娱乐。</div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const DATA_URL = 'https://cdn.jsdelivr.net/gh/UnluckyNinja/SBTI-test@38d3a6f81dee9f978b09accf0686633863886ee6/index.html';
+    const state = { data:null, answers:{}, shuffledQuestions:[], current:0, result:null };
+    const screens = {
+      loading: document.getElementById('loading'),
+      intro: document.getElementById('intro'),
+      quiz: document.getElementById('quiz'),
+      result: document.getElementById('result')
+    };
+    const els = {
+      startBtn: document.getElementById('startBtn'), retryLoadBtn: document.getElementById('retryLoadBtn'),
+      progressBar: document.getElementById('progressBar'), progressText: document.getElementById('progressText'),
+      qBadge: document.getElementById('qBadge'), qMetaRight: document.getElementById('qMetaRight'),
+      qTitle: document.getElementById('qTitle'), options: document.getElementById('options'),
+      prevBtn: document.getElementById('prevBtn'), nextBtn: document.getElementById('nextBtn'),
+      backHomeBtn: document.getElementById('backHomeBtn'), quizError: document.getElementById('quizError'),
+      typeCode: document.getElementById('typeCode'), typeTitle: document.getElementById('typeTitle'),
+      typeSub: document.getElementById('typeSub'), matchBadge: document.getElementById('matchBadge'),
+      typeQuote: document.getElementById('typeQuote'), typeDesc: document.getElementById('typeDesc'),
+      statGrid: document.getElementById('statGrid'), top3: document.getElementById('top3'), dimGroup: document.getElementById('dimGroup'),
+      footerNote: document.getElementById('footerNote'), copyBtn: document.getElementById('copyBtn'), restartBtn: document.getElementById('restartBtn'), homeBtn: document.getElementById('homeBtn')
+    };
+
+    function showScreen(name){ Object.entries(screens).forEach(([k,v])=>v.classList.toggle('active', k===name)); window.scrollTo({top:0, behavior:'smooth'}); }
+    function shuffle(arr){ const a=[...arr]; for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; }
+    function parseExpr(source, startName, nextName){
+      const reg = new RegExp(`const\\s+${startName}\\s*=\\s*([\\s\\S]*?)\\n\\s*const\\s+${nextName}\\s*=`, 'm');
+      const m = source.match(reg); if(!m) throw new Error('解析失败：'+startName);
+      return Function('return (' + m[1].trim().replace(/;$/,'') + ')')();
+    }
+    function parseLastExpr(source, startName){
+      const reg = new RegExp(`const\\s+${startName}\\s*=\\s*([\\s\\S]*?)\\n\\s*function\\s+`, 'm');
+      const m = source.match(reg); if(!m) throw new Error('解析失败：'+startName);
+      return Function('return (' + m[1].trim().replace(/;$/,'') + ')')();
+    }
+    async function loadData(){
+      showScreen('loading');
+      els.quizError.style.display='none';
+      try{
+        const html = await fetch(DATA_URL, {cache:'no-store'}).then(r=>{ if(!r.ok) throw new Error('题库加载失败'); return r.text(); });
+        state.data = {
+          dimensionMeta: parseExpr(html,'dimensionMeta','questions'),
+          questions: parseExpr(html,'questions','specialQuestions'),
+          specialQuestions: parseExpr(html,'specialQuestions','TYPE_LIBRARY'),
+          TYPE_LIBRARY: parseExpr(html,'TYPE_LIBRARY','TYPE_IMAGES'),
+          NORMAL_TYPES: parseExpr(html,'NORMAL_TYPES','DIM_EXPLANATIONS'),
+          DIM_EXPLANATIONS: parseExpr(html,'DIM_EXPLANATIONS','dimensionOrder'),
+          dimensionOrder: parseExpr(html,'dimensionOrder','DRUNK_TRIGGER_QUESTION_ID'),
+          DRUNK_TRIGGER_QUESTION_ID: (html.match(/const\s+DRUNK_TRIGGER_QUESTION_ID\s*=\s*'([^']+)'/)||[])[1]
+        };
+        showScreen('intro');
+      }catch(err){
+        document.getElementById('loading').innerHTML = `<div class="loading glass"><div style="font-size:22px;font-weight:900;margin-bottom:12px">题库加载失败</div><div style="color:rgba(255,255,255,.82);line-height:1.9;margin-bottom:18px">${err.message || '未知错误'}。你可以点下面按钮重试。</div><button class="btn-primary" onclick="location.reload()">重新载入</button></div>`;
+      }
+    }
+    function getVisibleQuestions(){
+      const visible = [...state.shuffledQuestions];
+      const gateIndex = visible.findIndex(q=>q.id==='drink_gate_q1');
+      if(gateIndex!==-1 && state.answers['drink_gate_q1']===3){ visible.splice(gateIndex+1,0,state.data.specialQuestions[1]); }
+      return visible;
+    }
+    function startTest(){
+      state.answers = {}; state.current = 0; state.result = null;
+      const shuffledRegular = shuffle(state.data.questions);
+      const insertIndex = Math.floor(Math.random()*shuffledRegular.length)+1;
+      state.shuffledQuestions = [...shuffledRegular.slice(0,insertIndex), state.data.specialQuestions[0], ...shuffledRegular.slice(insertIndex)];
+      renderQuestion(); showScreen('quiz');
+    }
+    function renderQuestion(){
+      const visible = getVisibleQuestions();
+      if(state.current >= visible.length) state.current = visible.length - 1;
+      const q = visible[state.current];
+      const answered = visible.filter(x => state.answers[x.id] !== undefined).length;
+      els.progressBar.style.width = `${visible.length ? ((state.current+1)/visible.length)*100 : 0}%`;
+      els.progressText.textContent = `${answered} / ${visible.length}`;
+      els.qBadge.textContent = `第 ${state.current+1} 题`;
+      els.qMetaRight.textContent = q.special ? '补充题' : '维度已隐藏';
+      els.qTitle.textContent = q.text;
+      els.options.innerHTML = q.options.map((opt,i)=>{
+        const code = ['A','B','C','D'][i] || String(i+1);
+        const selected = state.answers[q.id] === opt.value ? 'selected' : '';
+        return `<button class="option ${selected}" data-value="${opt.value}" data-index="${i}"><div class="optcode">${code}</div><div class="opttext">${opt.label}</div></button>`;
+      }).join('');
+      [...els.options.querySelectorAll('.option')].forEach(btn=>btn.onclick=()=>selectOption(q, Number(btn.dataset.value)));
+      els.prevBtn.style.visibility = state.current===0 ? 'hidden' : 'visible';
+      const hasAnswer = state.answers[q.id] !== undefined;
+      els.nextBtn.disabled = !hasAnswer;
+      els.nextBtn.textContent = state.current === visible.length-1 ? '提交并查看结果' : '下一题';
+    }
+    function selectOption(q, value){
+      state.answers[q.id] = value;
+      if(q.id==='drink_gate_q1' && value!==3) delete state.answers['drink_gate_q2'];
+      renderQuestion();
+    }
+    function nextQuestion(){
+      const visible = getVisibleQuestions();
+      const q = visible[state.current];
+      if(state.answers[q.id] === undefined) return;
+      if(state.current < visible.length-1){ state.current += 1; renderQuestion(); }
+      else renderResult();
+    }
+    function prevQuestion(){ if(state.current>0){ state.current -= 1; renderQuestion(); } }
+    function sumToLevel(score){ if(score<=3) return 'L'; if(score===4) return 'M'; return 'H'; }
+    function levelNum(level){ return ({L:1,M:2,H:3})[level]; }
+    function parsePattern(pattern){ return pattern.replace(/-/g,'').split(''); }
+    function computeResult(){
+      const rawScores = {}; const levels = {}; const dm = state.data.dimensionMeta;
+      Object.keys(dm).forEach(dim=>rawScores[dim]=0);
+      state.data.questions.forEach(q=>{ rawScores[q.dim] += Number(state.answers[q.id] || 0); });
+      Object.entries(rawScores).forEach(([dim,score])=>levels[dim]=sumToLevel(score));
+      const userVector = state.data.dimensionOrder.map(dim=>levelNum(levels[dim]));
+      const ranked = state.data.NORMAL_TYPES.map(type=>{
+        const vector = parsePattern(type.pattern).map(levelNum); let distance=0, exact=0;
+        for(let i=0;i<vector.length;i++){ const diff=Math.abs(userVector[i]-vector[i]); distance += diff; if(diff===0) exact += 1; }
+        const similarity = Math.max(0, Math.round((1 - distance / 30) * 100));
+        return {...type, ...state.data.TYPE_LIBRARY[type.code], distance, exact, similarity};
+      }).sort((a,b)=> a.distance!==b.distance ? a.distance-b.distance : b.exact-a.exact || b.similarity-a.similarity);
+      const bestNormal = ranked[0];
+      const drunkTriggered = state.answers[state.data.DRUNK_TRIGGER_QUESTION_ID] === 2;
+      let finalType, modeKicker='你的主类型', badge=`匹配度 ${bestNormal.similarity}% · 精准命中 ${bestNormal.exact}/15 维`, sub='维度命中度较高，当前结果可视为你的第一人格画像。', special=false, secondaryType=ranked[1] || null;
+      if(drunkTriggered){ finalType = state.data.TYPE_LIBRARY.DRUNK; modeKicker='隐藏人格已激活'; badge='匹配度 100% · 酒精异常因子已接管'; sub='乙醇亲和性过强，系统已直接跳过常规人格审判。'; special=true; secondaryType = bestNormal; }
+      else if(bestNormal.similarity < 60){ finalType = state.data.TYPE_LIBRARY.HHHH; modeKicker='系统强制兜底'; badge=`标准人格库最高匹配仅 ${bestNormal.similarity}%`; sub='标准人格库对你的脑回路集体罢工了，于是系统把你强制分配给了 HHHH。'; special=true; secondaryType = bestNormal; }
+      else finalType = bestNormal;
+      const top3Dims = [...state.data.dimensionOrder].sort((a,b)=> rawScores[b]-rawScores[a]).slice(0,3);
+      return {rawScores, levels, ranked, bestNormal, finalType, modeKicker, badge, sub, special, secondaryType, top3Dims};
+    }
+    function renderResult(){
+      const r = computeResult(); state.result = r;
+      const type = r.finalType;
+      els.typeCode.textContent = r.modeKicker;
+      els.typeTitle.textContent = `${type.code}（${type.cn}）`;
+      els.typeSub.textContent = r.sub;
+      els.matchBadge.textContent = r.badge;
+      els.typeQuote.textContent = type.intro;
+      els.typeDesc.textContent = type.desc;
+      const secondary = r.secondaryType ? `${r.secondaryType.code}（${r.secondaryType.cn}）` : '暂无';
+      els.statGrid.innerHTML = `
+        <div class="stat"><div class="k">主人格</div><div class="v">${type.code}</div><div class="s">${type.cn}</div></div>
+        <div class="stat"><div class="k">第二候选</div><div class="v">${secondary.split('（')[0]}</div><div class="s">${secondary}</div></div>
+        <div class="stat"><div class="k">匹配强度</div><div class="v">${(r.badge.match(/\d+%/)||['—'])[0]}</div><div class="s">越高表示你的维度分布越接近该人格模板</div></div>
+        <div class="stat"><div class="k">特殊状态</div><div class="v">${r.special ? '已触发' : '正常'}</div><div class="s">隐藏人格 / 兜底人格会显示为特殊状态</div></div>`;
+      els.top3.innerHTML = r.top3Dims.map(dim=>{
+        const meta = state.data.dimensionMeta[dim];
+        const level = r.levels[dim];
+        const text = state.data.DIM_EXPLANATIONS[dim][level];
+        return `<div class="top3Item"><strong>${meta.name} · ${level} / ${r.rawScores[dim]}分</strong><span>${text}</span></div>`;
+      }).join('');
+      const groups = {};
+      state.data.dimensionOrder.forEach(dim=>{ const model = state.data.dimensionMeta[dim].model; (groups[model] ||= []).push(dim); });
+      els.dimGroup.innerHTML = Object.entries(groups).map(([model, dims]) => `
+        <div class="dimBox">
+          <div class="sectionTitle" style="font-size:16px;margin-bottom:10px">${model}</div>
+          ${dims.map(dim => {
+            const meta = state.data.dimensionMeta[dim]; const level = r.levels[dim]; const text = state.data.DIM_EXPLANATIONS[dim][level];
+            return `<div style="padding:12px 0;border-top:${dim===dims[0]?'none':'1px solid var(--line)'}"><div class="dimTop"><div class="dimName">${meta.name}</div><div class="dimScore">${level} / ${r.rawScores[dim]}分</div></div><div class="dimText">${text}</div></div>`;
+          }).join('')}
+        </div>`;
+      }).join('');
+      els.footerNote.textContent = r.special ? '本测试仅供娱乐。隐藏人格和傻乐兜底都属于作者故意埋的损招，请别把它当成医学、心理学、相学、命理学或人生判决书。' : '本测试仅供娱乐，别拿它当诊断、面试、相亲、分手、招魂、算命或人生判决书。你可以笑，但别太当真。';
+      showScreen('result');
+    }
+    function copyResult(){
+      if(!state.result) return;
+      const r = state.result; const type = r.finalType; const secondary = r.secondaryType ? `${r.secondaryType.code}（${r.secondaryType.cn}）` : '暂无';
+      const top3 = r.top3Dims.map(dim => `${state.data.dimensionMeta[dim].name}：${r.levels[dim]} / ${r.rawScores[dim]}分`).join('；');
+      const text = `我在 SBTI Plus 测到的结果是：${type.code}（${type.cn}）\n${r.badge}\n${type.intro}\n第二候选：${secondary}\nTop3维度：${top3}\n\n${type.desc}\n\n本测试仅供娱乐。`;
+      navigator.clipboard.writeText(text).then(()=>alert('结果文案已复制')).catch(()=>alert('复制失败，请手动复制'));
+    }
+    document.addEventListener('keydown', e => {
+      if(!screens.quiz.classList.contains('active')) return;
+      const visible = getVisibleQuestions(); const q = visible[state.current]; if(!q) return;
+      const idx = ['1','2','3','4'].indexOf(e.key); if(idx !== -1 && q.options[idx]){ selectOption(q, q.options[idx].value); }
+    });
+    els.startBtn.onclick = startTest; els.retryLoadBtn.onclick = loadData; els.prevBtn.onclick = prevQuestion; els.nextBtn.onclick = nextQuestion;
+    els.backHomeBtn.onclick = ()=>showScreen('intro'); els.copyBtn.onclick = copyResult; els.restartBtn.onclick = startTest; els.homeBtn.onclick = ()=>showScreen('intro');
+    loadData();
+  </script>
+</body>
+</html>
